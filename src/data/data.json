@@ -1,6 +1,6 @@
 {
   "siteName": "Мой Универсальный Шаблон",
-  "logo": { "url": "./assets/images/logo.png", "alt": "Логотип" },
+  "logo": { "url": "", "alt": "Логотип" },
   "features": [
     { "title": "EJS Build", "desc": "Шаблонизатор для HTML" },
     { "title": "Windows Safe", "desc": "Работает без хаков с путями" },

@@ -3,15 +3,36 @@
 $font-path: "../assets/fonts";
 
 @include webfont(
-  "TT Norms Pro",
-  "#{$font-path}/TTNormsPro-Bold/TTNormsPro-Bold.woff2",
-  "#{$font-path}/TTNormsPro-Bold/TTNormsPro-Bold.woff",
+  "NEXT-ART",
+  "#{$font-path}/NEXT ART/NEXT-ART_Light.woff2",
+  "#{$font-path}/NEXT ART/NEXT-ART_Light.woff",
+  300
+);
+
+@include webfont(
+  "NEXT-ART",
+  "#{$font-path}/NEXT ART/NEXT ART_Regular.woff2",
+  "#{$font-path}/NEXT ART/NEXT-ART_Regular.woff",
+  400
+);
+
+@include webfont(
+  "NEXT-ART",
+  "#{$font-path}/NEXT ART/NEXT-ART_SemiBold.woff2",
+  "#{$font-path}/NEXT ART/NEXT-ART_SemiBold.woff",
+  600
+);
+
+@include webfont(
+  "NEXT-ART",
+  "#{$font-path}/NEXT ART/NEXT-ART_Bold.woff2",
+  "#{$font-path}/NEXT ART/NEXT-ART_Bold.woff",
   700
 );
 
 @include webfont(
-  "TT Norms Pro",
-  "#{$font-path}/TTNormsPro-Regular/TTNormsPro-Regular.woff2",
-  "#{$font-path}/TTNormsPro-Regular/TTNormsPro-Regular.woff",
-  400
+  "NEXT-ART",
+  "#{$font-path}/NEXT ART/NEXT-ART_Heavy.woff2",
+  "#{$font-path}/NEXT ART/NEXT-ART_Heavy.woff",
+  900
 );
