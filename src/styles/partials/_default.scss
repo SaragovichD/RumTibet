@@ -1,0 +1,99 @@
+@use "all" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+canvas {
+  display: block;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-main;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.375;
+  letter-spacing: -0.01em;
+  color: $c1;
+  background-color: $c0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 100%;
+  display: flex;
+  flex-flow: column nowrap;
+  text-rendering: optimizeLegibility;
+}
+
+ul,
+ol {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+dl,
+dt,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: $font-main;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button,
+input,
+textarea {
+  font-family: $font-main;
+  font-weight: 400;
+  color: $c0;
+  outline: none;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  color: $c0;
+}
+
+img {
+  max-width: 100%;
+}
+
+svg {
+  fill: currentColor;
+}
+
+a {
+  color: currentColor;
+  text-decoration: none;
+}
+
+address {
+  font-style: normal;
+}

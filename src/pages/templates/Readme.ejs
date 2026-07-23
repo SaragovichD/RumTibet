@@ -1,0 +1,232 @@
+<style>
+  .tmpl-doc {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --code-bg: #1f1f2e;
+    --code-text: #e5e7eb;
+    --border: #e2e8f0;
+  }
+
+  .tmpl-doc .doc-wrapper {
+    max-width: 900px;
+    margin: 2rem auto;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+
+  .tmpl-doc .doc-card {
+    background: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .tmpl-doc h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    color: var(--text-main);
+  }
+
+  .tmpl-doc .subtitle {
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    margin-top: 0.25rem;
+  }
+
+  .tmpl-doc .section {
+    margin-top: 2rem;
+  }
+
+  .tmpl-doc .section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    color: var(--text-main);
+  }
+
+  .tmpl-doc .section h3 {
+    color: var(--accent);
+    margin-top: 1.25rem;
+  }
+
+  .tmpl-doc ul.doc-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .tmpl-doc ul.doc-list li {
+    padding: 0.4rem 0;
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  .tmpl-doc ul.doc-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .tmpl-doc pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+
+  .tmpl-doc code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  }
+
+  .tmpl-doc pre code {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+  }
+
+  .tmpl-doc a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .tmpl-doc .note {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 1rem;
+    margin: 1.5rem 0;
+    color: #1e3588;
+  }
+
+  @media (max-width: 768px) {
+    .tmpl-doc .doc-wrapper {
+      padding: 0 1rem;
+    }
+    .tmpl-doc .doc-card {
+      padding: 1.5rem;
+    }
+  }
+</style>
+
+<div class="tmpl-doc">
+  <div class="doc-wrapper">
+    <div class="doc-card">
+      <h1>Руководство к проекту TemplateAssembly</h1>
+      <p class="subtitle">
+        Гибкая сборка (ESBuild), стили (SCSS), шаблоны (EJS), сервер (Express)
+      </p>
+
+      <section class="section">
+        <h2>Базовая концепция</h2>
+        <p>
+          TemplateAssembly — это гибкий шаблон проекта для фронтенд‑ и fullstack‑разработки с модульной системой сборки. Проект спроектирован так, чтобы одинаково хорошо подходить для:
+        </p>
+        <ul class="doc-list">
+          <li>SPA‑приложений (в том числе на React);</li>
+          <li>классических серверных шаблонов на EJS;</li>
+          <li>смешанных архитектур (React + серверные страницы).</li>
+        </ul>
+        <p>
+          Сборка реализована через ESBuild с отдельными скриптами для каждого этапа — это даёт полный контроль и позволяет точечно пересобирать только нужные части проекта. Стили обрабатываются через <code>esbuild-sass-plugin</code> (SCSS), шаблоны — через EJS, а серверная часть — на Node.js/Express с поддержкой <code>.env</code> и BrowserSync для разработки.
+        </p>
+        <p><strong>Версия Node.js — 18+</strong> (требуется поддержка ES Modules).</p>
+      </section>
+
+      <section class="section">
+        <h2>Начало работы</h2>
+
+        <h3>Устанавливаем зависимости</h3>
+        <pre><code>npm install</code></pre>
+
+        <h3>Команды для запуска</h3>
+        <ul class="doc-list">
+          <li><code>npm run dev</code> — запуск сервера разработки с BrowserSync, горячей перезагрузкой и полной первичной сборкой всех ресурсов (HTML, CSS, JS, Static). После запуска откройте: <a href="http://localhost:8080">http://localhost:8080</a>.</li>
+          <li><code>npm run build</code> — полная сборка проекта в папку <code>dist</code> в продакшен‑режиме (очистка папки, компиляция всех этапов, оптимизация ассетов).</li>
+          <li><code>npm run clean</code> — полностью удаляет папку <code>dist</code>.</li>
+        </ul>
+
+        <h3>Отдельные команды для точечной пересборки</h3>
+        <ul class="doc-list">
+          <li><code>npm run build:html</code> — собирает только HTML.</li>
+          <li><code>npm run build:css</code> — компилирует только CSS.</li>
+          <li><code>npm run build:js</code> — пересобирает только JS‑бандлы.</li>
+          <li><code>npm run build:static</code> — оптимизирует и копирует статику (картинки и прочие ассеты).</li>
+        </ul>
+        <div class="note">
+          ⚠️ Важно: все команды <code>build:*</code> внутри используют правильную конфигурацию и флаги. Не запускайте файлы из папки <code>config/</code> напрямую через <code>node</code> — используйте только npm‑скрипты.
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Метод сборки JS</h2>
+        <p>Проект собирается с помощью ESBuild: ES6‑код (включая <code>import</code>, <code>export</code>, <code>async/await</code>, JSX) компилируется в обычный JS, совместимый с современными браузерами.</p>
+        <p>В проекте одновременно поддерживаются два типа приложений:</p>
+        <ul class="doc-list">
+          <li><strong>legacy-app</strong>: классический JS‑бандл (для легаси‑кода).</li>
+          <li><strong>react-app</strong>: React‑приложение на современном стеке.</li>
+        </ul>
+        <p>Такой подход позволяет использовать все современные возможности JavaScript и при этом сохранять совместимость с устаревшими частями проекта.</p>
+      </section>
+
+      <section class="section">
+        <h2>Шаблонизатор (EJS)</h2>
+        <p>Для шаблонизации используется движок EJS. Примеры шаблонов находятся в папке <code>src/pages/</code> (файлы с расширением <code>.ejs</code>).</p>
+
+        <h3>Синтаксис</h3>
+        <ul class="doc-list">
+          <li>Доступ к переменным: <code>&lt;%= variable %&gt;</code> (выводит значение как текст).</li>
+          <li>Вывод необработанного HTML (например, для инклюдов): <code>&lt;%- include('path') %&gt;</code>.</li>
+          <li>Условия и циклы: JavaScript‑логика внутри тегов <code>&lt;% %&gt;</code>.</li>
+        </ul>
+
+        <h3>Примеры</h3>
+        <pre><code>&lt;h1>&lt;%= siteName %&gt;&lt;/h1>
+
+&lt;% if (isAdmin) { %&gt;
+  &lt;p>Панель администратора&lt;/p>
+&lt;% } %&gt;
+
+&lt;%- include('partials/header', { data: header }) %&gt;</code></pre>
+      </section>
+
+      <section class="section">
+        <h2>Работа с данными</h2>
+        <p>Данные для шаблонов загружаются из папки <code>src/data/</code>.</p>
+        <ul class="doc-list">
+          <li><strong>Глобальные данные:</strong> <code>src/data/data.json</code> — доступны напрямую в шаблоне как глобальные переменные (например, <code>siteName</code>, <code>description</code>).</li>
+          <li><strong>Локальные данные:</strong> любые другие JSON‑файлы в <code>src/data/</code> (например, <code>header.json</code>, <code>footer.json</code>) автоматически становятся доступны в шаблоне под именем файла (без расширения).</li>
+        </ul>
+
+        <h3>Пример структуры <code>src/data/</code></h3>
+        <pre>src/data/
+├── data.json          ← глобальные переменные
+├── header.json         ← данные для шапки (navLinks, logo)
+└── footer.json         ← данные для подвала</pre>
+
+        <h3>Как использовать в шаблоне</h3>
+        <pre><code>&lt;!-- header.json доступен как объект header --&gt;
+&lt;%- include('partials/header', { data: header }) %&gt;
+
+&lt;!-- data.json доступен напрямую --&gt;
+&lt;h1>&lt;%= siteName %&gt;&lt;/h1></code></pre>
+      </section>
+
+      <section class="section">
+        <h2>Стили и препроцессор (SCSS)</h2>
+        <p>Для стилей используется SCSS (Sass) с модульной структурой. Исходные файлы лежат в <code>src/styles/</code>. Компиляция выполняется через <code>esbuild-sass-plugin</code>, результат попадает в <code>dist/assets/css/</code>.</p>
+        <p>Модульная структура стилей:</p>
+        <ul class="doc-list">
+          <li><code>styles/default/_variables.scss</code> — переменные (цвета, шрифты, отступы).</li>
+          <li><code>styles/default/_mixins.scss</code> — миксины (в том числе для шрифтов).</li>
+          <li><code>styles/default/_fonts.scss</code> — настройка шрифтов (включая TT Norms Pro и миксины webfont).</li>
+          <li><code>styles/default/styles.scss</code> — главный файл, где подключаются все части.</li>
+          <li><code>styles/blocks/</code> — стили отдельных блоков (компонентов).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>

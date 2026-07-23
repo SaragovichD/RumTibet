@@ -1,0 +1,8 @@
+{
+  "navLinks": [
+    { "text": "Главная", "url": "/" },
+    { "text": "О нас", "url": "/about" },
+    { "text": "Услуги", "url": "/services" },
+    { "text": "Контакты", "url": "/contact" }
+  ]
+}

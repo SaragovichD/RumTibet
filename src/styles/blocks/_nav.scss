@@ -1,0 +1,8 @@
+@use "./../partials/all" as *;
+
+.nav {
+  &__list {
+    display: flex;
+    gap: 10px;
+  }
+}

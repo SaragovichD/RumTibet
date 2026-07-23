@@ -1,0 +1,37 @@
+{
+  "name": "TemplateAssembly",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "clean": "node config/build-clean.js --run-build",
+    "build:html": "node config/build-html.js --run-build",
+    "build:css": "node config/build-css.js --run-build",
+    "build:js": "node config/build-js.js --run-build",
+    "build:static": "node config/build-static.js --run-build",
+    "build": "node config/build.js",
+    "prod": "cross-env NODE_ENV=production node config/build.js",
+    "dev": "concurrently \"node config/dev.js\" \"node server/server.js\""
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "chokidar": "^5.0.0",
+    "chokidar-cli": "^3.0.0",
+    "concurrently": "^10.0.3",
+    "cross-env": "^10.1.0",
+    "ejs": "^3.1.10",
+    "env-cmd": "^11.0.0",
+    "esbuild": "^0.28.1",
+    "esbuild-sass-plugin": "^3.7.0",
+    "html-minifier": "^4.0.0",
+    "html-minifier-terser": "^7.2.0",
+    "nodemon": "^3.1.14",
+    "sass": "^1.101.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.21.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "sharp": "^0.35.3"
+  }
+}

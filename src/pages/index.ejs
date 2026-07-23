@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <title><%= siteName %></title><%#  %>
+  <!-- Подключение head setting -->
+  <%- include('templates/head', { version: version }) %>
+</head>
+
+<body style="padding-top: 10px;">
+  <!-- Подключение SVG -->
+  <%- include('templates/svg-icons.ejs') %>
+
+  <!-- Пример подключения шаблонов -->
+  <%- include('templates/header', { data: header }) %>
+  <div class="background-bubbles"></div>
+  <main>
+    <h1 style="text-align: center; margin-bottom: 10px;"><%= siteName %></h1>
+
+    <section class="section"">
+      <div class="container">
+        <p style="margin-bottom: 8px;">Пример вызова SVG</p>
+        <svg class="svg-icon" width="30" height="30">
+          <use href="#svg-phone"></use>
+        </svg>
+
+        <h2>Наши фишки:</h2>
+        <% if (features && features.length > 0) { %>
+        <ul>
+          <% features.forEach(feat => { %>
+          <li><strong><%= feat.title %></strong>: <%= feat.desc %></li>
+          <% }); %>
+        </ul>
+        <% } else { %>
+        <p>Нет списка фич (нет данных или неверный формат).</p>
+        <% } %>
+      </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div id="root"></div>
+        </div>
+      </section>
+
+      <%- include('templates/Readme.ejs') %>
+
+  </main>
+  <script type="module" src="/scripts/legacy-app.js"></script>
+  <script type="module" src="/scripts/react-app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+@mixin webfont($family, $srcWoff2, $srcWoff, $weight, $style: normal) {
+  @font-face {
+    font-family: $family;
+    src:
+      url($srcWoff2) format("woff2"),
+      url($srcWoff) format("woff");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}

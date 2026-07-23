@@ -1,0 +1,10 @@
+@use "./../partials/all" as *;
+
+.header {
+  color: $c1;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+  }
+}

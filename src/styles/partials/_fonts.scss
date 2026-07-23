@@ -1,0 +1,17 @@
+@use "all" as *;
+
+$font-path: "../assets/fonts";
+
+@include webfont(
+  "TT Norms Pro",
+  "#{$font-path}/TTNormsPro-Bold/TTNormsPro-Bold.woff2",
+  "#{$font-path}/TTNormsPro-Bold/TTNormsPro-Bold.woff",
+  700
+);
+
+@include webfont(
+  "TT Norms Pro",
+  "#{$font-path}/TTNormsPro-Regular/TTNormsPro-Regular.woff2",
+  "#{$font-path}/TTNormsPro-Regular/TTNormsPro-Regular.woff",
+  400
+);

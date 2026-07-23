@@ -1,0 +1,22 @@
+@use "./../partials/all" as *;
+
+.component {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+
+  &__title {
+    text-align: center;
+  }
+
+  &__text {
+    font-size: 20px;
+  }
+
+  &__button {
+    margin: 0 auto;
+    width: fit-content;
+    background-color: $c2;
+  }
+}

@@ -1,0 +1,17 @@
+# Папка сборки (никогда не загружаем её в git)
+dist/
+
+# Зависимости
+node_modules/
+
+# Файлы ОС
+.DS_Store
+Thumbs.db
+
+# Лог файлы
+*.log
+
+# certs
+certs/
+*.env
+
