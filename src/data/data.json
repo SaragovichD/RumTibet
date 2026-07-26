@@ -1,17 +1,4 @@
 {
   "siteName": "Мой Универсальный Шаблон",
-  "logo": { "url": "", "alt": "Логотип" },
-  "features": [
-    { "title": "EJS Build", "desc": "Шаблонизатор для HTML" },
-    { "title": "Windows Safe", "desc": "Работает без хаков с путями" },
-    { "title": "React Ready", "desc": "SPA контейнер готов в <div id=\"root\">" }
-  ],
-  "cards": [
-    { "title": "card-1", "desc": "Карточка-1" },
-    { "title": "card-2", "desc": "Карточка-2" },
-    { "title": "card-3", "desc": "Карточка-3" },
-    { "title": "card-4", "desc": "Карточка-4" },
-    { "title": "card-5", "desc": "Карточка-5" },
-    { "title": "card-6", "desc": "Карточка-6" }
-  ]
+  "logo": { "url": "assets/images/png/logo.png", "alt": "Логотип" }
 }

@@ -3,7 +3,10 @@
     <div class="header__container">
       <div class="logo">
         <a href="#">
-          <img width="100" height="50" src="<%= logo.url %>" alt="<%= logo.alt %>">
+          <svg width="137" height="29" viewBox="0 0 137 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <use xlink:href="#svg-phone"></use>
+          </svg>
+
         </a>
       </div>
 
@@ -16,6 +19,8 @@
           <% }); %>
         </ul>
       </nav>
+
+      <button class="button header__button" alt="<%= header.button.consultation.alt %>"><%= header.button.consultation.text %></button>
     </div>
   </div>
 </header>

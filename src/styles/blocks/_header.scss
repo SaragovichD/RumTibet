@@ -1,7 +1,9 @@
-@use "./../partials/all" as *;
+@use "../partials/all" as *;
+
 
 .header {
   color: $c1;
+  padding: 16px 0;
 
   &__container {
     display: flex;

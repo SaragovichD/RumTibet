@@ -3,36 +3,36 @@
 $font-path: "../assets/fonts";
 
 @include webfont(
-  "NEXT-ART",
-  "#{$font-path}/NEXT ART/NEXT-ART_Light.woff2",
-  "#{$font-path}/NEXT ART/NEXT-ART_Light.woff",
+  "NEXTART",
+  "#{$font-path}/NEXTART/NEXTART-Light.woff2",
+  "#{$font-path}/NEXTART/NEXTART-Light.woff",
   300
 );
 
 @include webfont(
-  "NEXT-ART",
-  "#{$font-path}/NEXT ART/NEXT ART_Regular.woff2",
-  "#{$font-path}/NEXT ART/NEXT-ART_Regular.woff",
+  "NEXTART",
+  "#{$font-path}/NEXTART/NEXTART-Regular.woff2",
+  "#{$font-path}/NEXTART/NEXTART-Regular.woff",
   400
 );
 
 @include webfont(
-  "NEXT-ART",
-  "#{$font-path}/NEXT ART/NEXT-ART_SemiBold.woff2",
-  "#{$font-path}/NEXT ART/NEXT-ART_SemiBold.woff",
+  "NEXTART",
+  "#{$font-path}/NEXTART/NEXTART-SemiBold.woff2",
+  "#{$font-path}/NEXTART/NEXTART-SemiBold.woff",
   600
 );
 
 @include webfont(
-  "NEXT-ART",
-  "#{$font-path}/NEXT ART/NEXT-ART_Bold.woff2",
-  "#{$font-path}/NEXT ART/NEXT-ART_Bold.woff",
+  "NEXTART",
+  "#{$font-path}/NEXTART/NEXTART-Bold.woff2",
+  "#{$font-path}/NEXTART/NEXTART-Bold.woff",
   700
 );
 
 @include webfont(
-  "NEXT-ART",
-  "#{$font-path}/NEXT ART/NEXT-ART_Heavy.woff2",
-  "#{$font-path}/NEXT ART/NEXT-ART_Heavy.woff",
+  "NEXTART",
+  "#{$font-path}/NEXTART/NEXTART-Heavy.woff2",
+  "#{$font-path}/NEXTART/NEXTART-Heavy.woff",
   900
 );
