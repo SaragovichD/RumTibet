@@ -7,53 +7,45 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = path.resolve(__dirname, "../src/assets");
 const distDir = path.resolve(__dirname, "../dist/assets");
 
-const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png"];
+// Обрабатываем как фото и конвертируем: JPG, JPEG, PNG (но только если НЕ в папке png)
+const PHOTO_EXTENSIONS = [".jpg", ".jpeg", ".png"];
 
-async function processImage(srcPath, distPathBase) {
-  const ext = path.extname(srcPath).toLowerCase();
-  const basename = path.basename(srcPath, ext);
-  const dir = path.dirname(distPathBase);
-
-  // Создаём папку, если вдруг её нет
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-
+async function processPhoto(srcPath, destDir, basename) {
   try {
-    // 1. JPG — фолбэк для старых браузеров
+    // 1. JPG (фолбэк)
     await sharp(srcPath)
-      .resize({ width: 1920, height: 1080, fit: "contain" })
+      .resize({ width: 1920, fit: "cover" })
       .jpeg({ quality: 80 })
-      .toFile(path.join(dir, `${basename}.jpg`));
+      .toFile(path.join(destDir, `${basename}.jpg`));
     console.log(`🖼️ JPG: ${basename}.jpg`);
 
-    // 2. WebP — основной современный формат
+    // 2. WebP (основной)
     await sharp(srcPath)
-      .resize({ width: 1920, height: 1080, fit: "contain" })
+      .resize({ width: 1920, fit: "cover" })
       .webp({ quality: 75 })
-      .toFile(path.join(dir, `${basename}.webp`));
+      .toFile(path.join(destDir, `${basename}.webp`));
     console.log(`🖼️ WebP: ${basename}.webp`);
 
-    // 3. AVIF — самый лёгкий формат (если sharp поддерживает на твоей системе)
+    // 3. AVIF (премиум)
     try {
       await sharp(srcPath)
-        .resize({ width: 1920, height: 1080, fit: "contain" })
+        .resize({ width: 1920, fit: "cover" })
         .avif({ quality: 75 })
-        .toFile(path.join(dir, `${basename}.avif`));
+        .toFile(path.join(destDir, `${basename}.avif`));
       console.log(`🖼️ AVIF: ${basename}.avif`);
     } catch (avifErr) {
-      // AVIF может не работать локально, если нет libaom/libavif — это нормально
-      console.warn(`⚠️ AVIF не удалось создать для ${basename}: ${avifErr.message}`);
+      console.warn(`⚠️ AVIF недоступен для ${basename}: ${avifErr.message}`);
     }
   } catch (err) {
-    console.warn(`⚠️ Не удалось обработать изображение ${basename}, копируем исходник:`, err.message);
-    fs.copyFileSync(srcPath, path.join(dir, path.basename(srcPath)));
+    console.error(`💥 Ошибка конвертации ${basename}:`, err.message);
+    fs.copyFileSync(srcPath, path.join(destDir, basename + path.extname(srcPath)));
+    console.warn("⚠️ Фото скопировано как есть из-за ошибки.");
   }
 }
 
 async function copyRecursive(src, dest) {
   if (!fs.existsSync(src)) {
-    console.warn("⚠️ Папка src/assets не найдена. Пропускаем сборку статики.");
+    console.warn("⚠️ Папка src/assets не найдена.");
     return;
   }
 
@@ -71,14 +63,27 @@ async function copyRecursive(src, dest) {
       await copyRecursive(srcPath, destPath);
     } else {
       const ext = path.extname(entry.name).toLowerCase();
+      const basename = path.basename(entry.name, ext);
 
-      if (IMAGE_EXTENSIONS.includes(ext)) {
-        // Для картинок — отдельная логика конвертации
-        await processImage(srcPath, destPath);
-      } else {
-        // Шрифты, SVG, JSON, TXT и т.п. — просто копируем
+      // ГЛАВНОЕ ПРАВИЛО: если папка называется "png" → просто копируем всё внутри
+      if (path.basename(src) === "png") {
         fs.copyFileSync(srcPath, destPath);
-        console.log(`📤 Скопировано: ${path.basename(destPath)}`);
+        console.log(`📤 PNG-графика (скопировано): ${entry.name}`);
+        continue;
+      }
+
+      // Если это фото (в т.ч. PNG) и НЕ в папке png → конвертируем
+      if (PHOTO_EXTENSIONS.includes(ext)) {
+        const targetDir = path.dirname(destPath);
+        if (!fs.existsSync(targetDir)) {
+          fs.mkdirSync(targetDir, { recursive: true });
+        }
+        await processPhoto(srcPath, targetDir, basename);
+      } 
+      // Всё остальное (svg, woff, txt и т.п.) → просто копируем
+      else {
+        fs.copyFileSync(srcPath, destPath);
+        console.log(`📤 Скопировано: ${entry.name}`);
       }
     }
   }
