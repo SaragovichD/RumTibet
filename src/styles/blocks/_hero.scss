@@ -1,14 +1,7 @@
 @use "../partials/all" as *;
 
 .hero {
-  background-image: url("./../assets/images/png/hero-bg.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  @include small {
-    background-image: url("./../assets/images/png/hero-bg@mobile.png");
-  }
+  @include bg-cover("./../assets/images/hero-bg");
 
   &__container {
     height: 100%;
