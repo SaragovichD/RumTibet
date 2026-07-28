@@ -4,10 +4,11 @@
   @include bg-cover("./../assets/images/hero-bg");
 
   &__container {
+    padding: 551px 0 82px;
     height: 100%;
-    margin: auto 0 82px;
   }
 
   &__title {
+    margin-bottom: 41px;
   }
 }

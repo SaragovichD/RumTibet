@@ -1,0 +1,23 @@
+@use "../partials/all" as *;
+
+.button {
+  border: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px;
+  gap: 10px;
+
+  background: #1a3e3e;
+  border-radius: 4px;
+
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+
+  &--blue-green {
+    background-color: #1a3e3e;
+    color: $c1;
+  }
+}

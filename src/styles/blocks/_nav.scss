@@ -1,16 +1,27 @@
 @use "../partials/all" as *;
 
-
-
 .nav {
   &__list {
     display: flex;
     gap: 10px;
   }
 
-
-
   &__link {
-    color: $c0;
+    color: $c1;
+
+
+    font-family: "Nunito Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 25px;
+    /* identical to box height */
+
+    color: #fdfdfd;
+
+    /* Inside auto layout */
+    flex: none;
+    order: 2;
+    flex-grow: 0;
   }
 }

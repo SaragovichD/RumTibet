@@ -1,0 +1,14 @@
+@use "../partials/all" as *;
+
+.your-tour {
+  padding: 40px 43px;
+  background-color: $c1-1;
+  border-radius: 10px;
+  backdrop-filter: blur(3px);
+
+  &__box {
+  }
+
+  &__select {
+  }
+}

@@ -97,3 +97,13 @@ a {
 address {
   font-style: normal;
 }
+
+h2 {
+  font-family: $font-main;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  color: $c1;
+}

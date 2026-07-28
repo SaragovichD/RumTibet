@@ -4,18 +4,56 @@ $font-main: "NEXTART", sans-serif;
 //colors
 $c0: #000000;
 $c1: #ffffff;
+$c1-1: #ffffff20;
 $c2: #ff0000;
 $c3: #00ff00;
 $c4: #0000ff;
-$duration: .3s;
+$c5: #1a3e3e;
+$duration: 0.3s;
 
 //media
-@mixin hover { @media only screen and (hover: hover) { @content; } }
-@mixin desktop { @media only screen and (min-width: 1024px) { @content; } }
-@mixin xlarge { @media only screen and (min-width: 1441px) { @content; } }
-@mixin large { @media only screen and (max-width: 1440px) { @content; } }
-@mixin normal { @media only screen and (max-width: 1365px) { @content; } }
-@mixin medium { @media only screen and (max-width: 1199px) { @content; } }
-@mixin small { @media only screen and (max-width: 1023px) { @content; } }
-@mixin xsmall { @media only screen and (max-width: 767px) { @content; } }
-@mixin xxsmall { @media only screen and (max-width: 460px) { @content; } }
+@mixin hover {
+  @media only screen and (hover: hover) {
+    @content;
+  }
+}
+@mixin desktop {
+  @media only screen and (min-width: 1024px) {
+    @content;
+  }
+}
+@mixin xlarge {
+  @media only screen and (min-width: 1441px) {
+    @content;
+  }
+}
+@mixin large {
+  @media only screen and (max-width: 1440px) {
+    @content;
+  }
+}
+@mixin normal {
+  @media only screen and (max-width: 1365px) {
+    @content;
+  }
+}
+@mixin medium {
+  @media only screen and (max-width: 1199px) {
+    @content;
+  }
+}
+@mixin small {
+  @media only screen and (max-width: 1023px) {
+    @content;
+  }
+}
+@mixin xsmall {
+  @media only screen and (max-width: 767px) {
+    @content;
+  }
+}
+@mixin xxsmall {
+  @media only screen and (max-width: 460px) {
+    @content;
+  }
+}
