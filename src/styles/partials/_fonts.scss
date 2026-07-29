@@ -2,37 +2,15 @@
 
 $font-path: "../assets/fonts";
 
-@include webfont(
-  "NEXTART",
-  "#{$font-path}/NEXTART/NEXTART-Light.woff2",
-  "#{$font-path}/NEXTART/NEXTART-Light.woff",
-  300
-);
+// NextArt
+@include webfont("NextArt", "#{$font-path}/NextArt/NextArt-Light.woff2", "#{$font-path}/NextArt/NextArt-Light.woff", 300);
+@include webfont("NextArt", "#{$font-path}/NextArt/NextArt-Regular.woff2", "#{$font-path}/NextArt/NextArt-Regular.woff", 400);
+@include webfont("NextArt", "#{$font-path}/NextArt/NextArt-SemiBold.woff2", "#{$font-path}/NextArt/NextArt-SemiBold.woff", 600);
+@include webfont("NextArt", "#{$font-path}/NextArt/NextArt-Bold.woff2", "#{$font-path}/NextArt/NextArt-Bold.woff", 700);
+@include webfont("NextArt", "#{$font-path}/NextArt/NextArt-Heavy.woff2", "#{$font-path}/NextArt/NextArt-Heavy.woff", 900);
 
-@include webfont(
-  "NEXTART",
-  "#{$font-path}/NEXTART/NEXTART-Regular.woff2",
-  "#{$font-path}/NEXTART/NEXTART-Regular.woff",
-  400
-);
-
-@include webfont(
-  "NEXTART",
-  "#{$font-path}/NEXTART/NEXTART-SemiBold.woff2",
-  "#{$font-path}/NEXTART/NEXTART-SemiBold.woff",
-  600
-);
-
-@include webfont(
-  "NEXTART",
-  "#{$font-path}/NEXTART/NEXTART-Bold.woff2",
-  "#{$font-path}/NEXTART/NEXTART-Bold.woff",
-  700
-);
-
-@include webfont(
-  "NEXTART",
-  "#{$font-path}/NEXTART/NEXTART-Heavy.woff2",
-  "#{$font-path}/NEXTART/NEXTART-Heavy.woff",
-  900
-);
+// OpenSans
+@include webfont("OpenSans", "#{$font-path}/OpenSans/OpenSans-Regular.woff2", "#{$font-path}/OpenSans/OpenSans-Regular.woff", 400);
+@include webfont("OpenSans", "#{$font-path}/OpenSans/OpenSans-SemiBold.woff2", "#{$font-path}/OpenSans/OpenSans-SemiBold.woff", 600);
+@include webfont("OpenSans", "#{$font-path}/OpenSans/OpenSans-Bold.woff2", "#{$font-path}/OpenSans/OpenSans-Bold.woff", 700);
+@include webfont("OpenSans", "#{$font-path}/OpenSans/OpenSans-ExtraBold.woff2", "#{$font-path}/OpenSans/OpenSans-ExtraBold.woff", 800);

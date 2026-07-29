@@ -15,7 +15,7 @@ body {
 }
 
 body {
-  font-family: $font-main;
+  font-family: $font-second;
   font-weight: 400;
   font-size: 16px;
   line-height: 1.375;
@@ -48,7 +48,7 @@ h2,
 h3,
 h4,
 h5 {
-  font-family: $font-main;
+  font-family: $font-second;
   font-weight: 700;
   letter-spacing: -0.03em;
   margin: 0;
@@ -66,7 +66,7 @@ a {
 button,
 input,
 textarea {
-  font-family: $font-main;
+  font-family: $font-second;
   font-weight: 400;
   color: $c0;
   outline: none;
@@ -99,7 +99,7 @@ address {
 }
 
 h2 {
-  font-family: $font-main;
+  font-family: $font-first;
   font-style: normal;
   font-weight: 700;
   font-size: 50px;

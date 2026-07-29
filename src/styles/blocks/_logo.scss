@@ -1,6 +1,10 @@
 @use "../partials/all" as *;
 
-
 .logo {
-    
+  margin-right: auto;
+  transition: color $duration;
+
+  @include hover {
+    color: $c3
+  }
 }

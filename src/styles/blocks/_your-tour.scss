@@ -2,13 +2,60 @@
 
 .your-tour {
   padding: 40px 43px;
-  background-color: $c1-1;
+  background-color: $c10;
   border-radius: 10px;
   backdrop-filter: blur(3px);
+  display: flex;
+  gap: 24px;
 
   &__box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
   }
 
-  &__select {
+  &__label {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__select,
+  &__input {
+    appearance: none;
+    font-size: 16px;
+    line-height: 150%;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid $c1;
+    height: 52px;
+    padding: 13px 43px 13px 15px;
+    color: $c1;
+  }
+
+  &__hint {
+    color: $c1;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 150%;
+    margin-left: 8px;
+  }
+
+  &__input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+
+  &__icon {
+    position: absolute;
+    right: 15px;
+  }
+
+  &__btn {
+  }
+}
+.button {
+  &--white {
   }
 }

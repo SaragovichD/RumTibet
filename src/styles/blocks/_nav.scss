@@ -1,27 +1,25 @@
 @use "../partials/all" as *;
 
 .nav {
+  margin-right: 49px;
+
   &__list {
     display: flex;
-    gap: 10px;
+    gap: 24px;
   }
 
   &__link {
     color: $c1;
-
-
-    font-family: "Nunito Sans";
-    font-style: normal;
+    font-family: $font-second;
     font-weight: 600;
+    font-style: normal;
     font-size: 18px;
     line-height: 25px;
-    /* identical to box height */
+    transition: color $duration, box-shadow $duration;
 
-    color: #fdfdfd;
-
-    /* Inside auto layout */
-    flex: none;
-    order: 2;
-    flex-grow: 0;
+    @include hover {
+      color: $c3;
+      box-shadow: 0 1px 0 0 currentColor;
+    }
   }
 }

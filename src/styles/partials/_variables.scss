@@ -1,20 +1,25 @@
 //font
-$font-main: "NEXTART", sans-serif;
+$font-first: "NextArt", sans-serif;
+$font-second: "OpenSans", sans-serif;
 
 //colors
 $c0: #000000;
-$c1: #ffffff;
-$c1-1: #ffffff20;
+$c1: #fdfdfd;
+$c1-1: #b0b0b0;
 $c2: #ff0000;
-$c3: #00ff00;
+$c3: #1a3e3e;
 $c4: #0000ff;
-$c5: #1a3e3e;
+
+$c10: rgba(255, 255, 255, 0.2);
 $duration: 0.3s;
 
 //media
 @mixin hover {
-  @media only screen and (hover: hover) {
-    @content;
+  @media only screen and (min-width: 1024px) {
+    &:hover,
+    &:focus-visible {
+      @content;
+    }
   }
 }
 @mixin desktop {
