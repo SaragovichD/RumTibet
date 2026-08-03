@@ -1,38 +1,69 @@
 @use "../partials/all" as *;
 
 .your-tour {
-  padding: 40px 43px;
+  padding: 40px 42px;
   background-color: $c10;
   border-radius: 10px;
   backdrop-filter: blur(3px);
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 24px;
+
+  @include small {
+    justify-content: right;
+  }
 
   &__box {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    position: relative;
+
+    flex: 1 1 270px;
+
+    @include small {
+      flex: 1 1 100%;
+    }
   }
 
-  &__label {
+  &__wrap {
     position: relative;
-    display: flex;
-    align-items: center;
+
+    @include hover {
+      .your-tour__icon {
+        &[arrow] {
+          transform: rotate(180deg) scale(1.1);
+        }
+
+        &[date] {
+          transform: scale(1.1);
+        }
+      }
+    }
   }
 
-  &__select,
   &__input {
     appearance: none;
     font-size: 16px;
     line-height: 150%;
-    border-radius: 8px;
     background: transparent;
     border: 1px solid $c1;
     height: 52px;
     padding: 13px 43px 13px 15px;
     color: $c1;
+    outline: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color $duration;
+
+    &::placeholder {
+      color: $c1;
+    }
+
+    @include hover {
+      background-color: $c3;
+    }
   }
 
   &__hint {
@@ -48,14 +79,13 @@
   }
 
   &__icon {
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
     position: absolute;
     right: 15px;
-  }
-
-  &__btn {
-  }
-}
-.button {
-  &--white {
+    transition: transform $duration;
+    pointer-events: none;
   }
 }

@@ -1,0 +1,129 @@
+@use "../partials/all" as *;
+
+.choices {
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  margin: 0;
+  background-color: transparent;
+
+  &[data-type*="select-one"]::after {
+    display: none;
+  }
+
+  &[data-type*="select-one"] .choices__inner {
+    padding: 0;
+  }
+
+  &__inner {
+    height: 52px;
+
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: $c1;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    border-radius: 8px;
+    border: 1px solid $c1;
+    background-color: transparent;
+    overflow: hidden;
+    position: relative;
+
+    transition:
+      border-radius $duration,
+      background-color $duration;
+
+    @include hover {
+      background-color: $c3;
+    }
+  }
+
+  &.is-open &__inner {
+    border-radius: 8px 8px 0 0;
+  }
+  &.is-flipped.is-open &__inner {
+    border-radius: 0 0 8px 8px;
+  }
+
+  &.is-focused &__inner,
+  &.is-open &__inner {
+    border-color: $c1;
+  }
+
+  &__placeholder {
+    color: $c1;
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  &__list {
+    &--single {
+      padding: 14px 15px;
+      font-size: 16px;
+      line-height: 150%;
+    }
+
+    &--dropdown {
+      background-color: $c1;
+      border: none;
+      margin: 0;
+      opacity: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    &--dropdown,
+    &[aria-expanded] {
+      width: 100%;
+    }
+
+    &--dropdown,
+    &[aria-expanded="true"] {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &[aria-expanded] .choices__item--selectable {
+      padding: 15px;
+      transition:
+        background-color $duration,
+        color $duration;
+    }
+
+    &[aria-expanded] .choices__item--selectable.is-highlighted {
+      background-color: $c3;
+      color: $c1;
+    }
+  }
+
+  &__item {
+    &--selectable {
+      padding: 0;
+
+      &.is-highlighted {
+        background: $c3;
+        color: $c1;
+      }
+    }
+
+    &[aria-disabled] {
+      color: #fdfdfd;
+      background: #112929;
+    }
+
+    &--disabled {
+      cursor: not-allowed;
+      -webkit-user-select: none;
+      user-select: none;
+      opacity: 1;
+      background-color: #112929;
+      color: $c1;
+    }
+  }
+}

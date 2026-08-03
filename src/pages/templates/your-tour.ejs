@@ -1,38 +1,51 @@
-<form action="#" class="your-tour">
+<form action="#" id="form-tour" class="your-tour">
   <div class="your-tour__box">
-    <select name="location" id="location" class="your-tour__select">
-      <option value="" disabled selected>Локация для тура</option>
-      <option value="Россия">Россия</option>
-      <option value="Швейцария">Швейцария</option>
-      <option value="Китай">Китай</option>
-    </select>
+    <div class="your-tour__wrap">
+      <select name="location" id="location" class="your-tour__select" data-placeholder="Локация для тура">
+        <option value="Россия">Россия</option>
+        <option value="Швейцария">Швейцария</option>
+        <option value="Китай">Китай</option>
+      </select>
 
+      <span class="your-tour__icon" arrow>
+        <svg width="18" height="18">
+          <use xlink:href="#svg-arrowDown"></use>
+        </svg>
+      </span>
+
+    </div>
     <span class="your-tour__hint">выберите из списка</span>
   </div>
 
-  <div class="your-tour__box">
-    <label class="your-tour__label">
-      <input name="date" id="date" type="date" class="your-tour__input">
-      <span class="your-tour__icon">
+
+  <div class="your-tour__box your-tour__box--middle">
+    <div class="your-tour__wrap">
+      <input name="date" id="calendar" type="text" class="your-tour__input" readonly placeholder="Дата похода">
+
+      <span class="your-tour__icon" date>
         <svg width="18" height="18">
           <use xlink:href="#svg-date"></use>
         </svg>
       </span>
-    </label>
-
-
+    </div>
     <span class="your-tour__hint">укажите диапазон</span>
   </div>
 
   <div class="your-tour__box">
-    <select name="participants" id="participants" class="your-tour__select">
-      <option value="" disabled selected>Участники</option>
-      <option value="4">4 человека</option>
-      <option value="6">6 человек</option>
-      <option value="8">8 человек</option>
-      <option value="10">10 человек</option>
-    </select>
+    <div class="your-tour__wrap">
+      <select name="participants" id="participants" class="your-tour__select" data-placeholder="Участники">
+        <option value="4">4 человека</option>
+        <option value="6">6 человек</option>
+        <option value="8">8 человек</option>
+        <option value="10">10 человек</option>
+      </select>
+      <span class="your-tour__icon" arrow>
+        <svg width="18" height="18">
+          <use xlink:href="#svg-arrowDown"></use>
+        </svg>
+      </span>
 
+    </div>
     <span class="your-tour__hint">минимум 4 человека</span>
   </div>
 
